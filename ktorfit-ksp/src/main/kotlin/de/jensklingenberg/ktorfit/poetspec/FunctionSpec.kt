@@ -23,6 +23,7 @@ fun FunctionData.toFunSpec(
         .builder(name)
         .addModifiers(modifiers)
         .addAnnotations(optInAnnotations)
+        .addAnnotations(throwsAnnotations)
         .addParameters(
             parameterDataList.map {
                 it.parameterSpec()
