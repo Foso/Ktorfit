@@ -59,6 +59,7 @@ data class FunctionData(
     val httpMethodAnnotation: HttpMethodAnnotation,
     val modifiers: List<KModifier> = emptyList(),
     val optInAnnotations: List<AnnotationSpec>,
+    val throwsAnnotations: List<AnnotationSpec>,
     val nonKtorfitAnnotations: List<AnnotationSpec>,
 )
 
@@ -327,6 +328,7 @@ fun KSFunctionDeclaration.toFunctionData(
             .map { it.toAnnotationSpec() }
 
     val optInAnnotations: MutableList<AnnotationSpec> = mutableListOf()
+    val throwsAnnotations: MutableList<AnnotationSpec> = mutableListOf()
     val nonKtorfitAnnotations: MutableList<AnnotationSpec> = mutableListOf()
 
     annotations.forEach { annotation ->
@@ -337,8 +339,10 @@ fun KSFunctionDeclaration.toFunctionData(
             return@forEach
         }
         if (functionalKtorfitAnnotation.contains(className)) return@forEach
-        // Skip optional-expect Swift interop annotations like @Throws which can break common metadata
-        if (className.canonicalName.startsWith("kotlin.") && className.canonicalName.endsWith("Throws")) {
+        // @Throws must be on the implementation for Kotlin/Native to bridge exceptions to Swift/ObjC.
+        // It is an @OptionalExpectation in common code, so it can't be referenced as an attribute value.
+        if (className.canonicalName in throwsAnnotationNames) {
+            throwsAnnotations.add(annotation)
             return@forEach
         }
         nonKtorfitAnnotations.add(annotation)
@@ -359,9 +363,12 @@ fun KSFunctionDeclaration.toFunctionData(
         firstHttpMethodAnnotation,
         modifiers,
         optInAnnotations,
+        throwsAnnotations,
         nonKtorfitAnnotations,
     )
 }
+
+private val throwsAnnotationNames = setOf("kotlin.Throws", "kotlin.jvm.Throws")
 
 private val functionalKtorfitAnnotation =
     listOf(
