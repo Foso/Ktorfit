@@ -1,6 +1,7 @@
 package de.jensklingenberg.ktorfit.reqBuilderExtension
 
 import com.google.devtools.ksp.symbol.KSType
+import com.squareup.kotlinpoet.CodeBlock
 import com.squareup.kotlinpoet.ParameterizedTypeName
 import com.squareup.kotlinpoet.ksp.toTypeName
 import de.jensklingenberg.ktorfit.model.ParameterData
@@ -127,8 +128,8 @@ fun getHeadersCode(
             .firstNotNullOfOrNull { it as? Headers }
             ?.value
             ?.joinToString("") {
-                val (key, value) = it.split(":")
-                "append(\"%s\", \"%s\")\n".format(key.trim(), value.trim())
+                val (key, value) = it.split(":", limit = 2)
+                CodeBlock.of("append(%S, %S)\n", key.trim(), value.trim()).toString()
             }.orEmpty()
 
     val headerMapAnnotationText =

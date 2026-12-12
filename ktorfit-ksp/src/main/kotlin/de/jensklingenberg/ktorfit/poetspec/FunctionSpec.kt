@@ -45,6 +45,7 @@ private fun FunSpec.Builder.addBody(
     val arrayType = resolver.builtIns.arrayType.starProjection()
     addRequestConverterText(functionData.parameterDataList)
         .addStatement(
+            "%L",
             getReqBuilderExtensionText(
                 functionData,
                 listType,
