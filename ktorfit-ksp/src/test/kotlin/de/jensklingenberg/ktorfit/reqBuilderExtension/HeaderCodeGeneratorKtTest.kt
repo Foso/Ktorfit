@@ -20,6 +20,38 @@ class HeaderCodeGeneratorKtTest {
     private val listTypeMock = mock<KSType>()
 
     @Test
+    fun preservesColonsInStaticHeaderValues() {
+        val headers = Headers(listOf("X-Time: 12:34:56 ", "X-Link: https://example.org:8443"))
+        val actual = getHeadersCode(listOf(headers), emptyList(), listTypeMock, arrayType)
+
+        assertEquals(
+            """
+            headers{
+            append("X-Time", "12:34:56")
+            append("X-Link", "https://example.org:8443")
+            }
+            """.trimIndent(),
+            actual,
+        )
+    }
+
+    @Test
+    fun escapesStaticHeaderValuesAsKotlinStrings() {
+        val headers = Headers(listOf("Accept: application/example; codec=\"application/json\"", "X-Path: a\\b"))
+        val actual = getHeadersCode(listOf(headers), emptyList(), listTypeMock, arrayType)
+
+        assertEquals(
+            """
+            headers{
+            append("Accept", "application/example; codec=\"application/json\"")
+            append("X-Path", "a\\b")
+            }
+            """.trimIndent(),
+            actual,
+        )
+    }
+
+    @Test
     fun whenFunctionHasNoHeaderAnnotationThenGenerateEmptyText() {
         val parameterData = ParameterData("test1", ReturnTypeData("String", mock<KSType>()))
         val params = listOf(parameterData)
