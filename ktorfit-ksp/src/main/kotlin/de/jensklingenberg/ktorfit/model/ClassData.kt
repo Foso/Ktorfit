@@ -56,6 +56,7 @@ fun KSClassDeclaration.toClassData(logger: KSPLogger): ClassData {
     val functionDataList: List<FunctionData> =
         ksClassDeclaration
             .getDeclaredFunctions()
+            .filter { funcDeclaration -> funcDeclaration.isAbstract }
             .toList()
             .map { funcDeclaration ->
                 return@map funcDeclaration.toFunctionData(logger, addImport = { imports.add(it) })
