@@ -15,6 +15,7 @@ import de.jensklingenberg.ktorfit.http.PATCH
 import de.jensklingenberg.ktorfit.http.POST
 import de.jensklingenberg.ktorfit.http.PUT
 import de.jensklingenberg.ktorfit.model.annotations.FormUrlEncoded
+import de.jensklingenberg.ktorfit.model.annotations.CustomHttp
 import de.jensklingenberg.ktorfit.model.annotations.FunctionAnnotation
 import de.jensklingenberg.ktorfit.model.annotations.Headers
 import de.jensklingenberg.ktorfit.model.annotations.HttpMethod
@@ -187,8 +188,14 @@ fun KSFunctionDeclaration.toFunctionData(
         )
     }
 
-    when (firstHttpMethodAnnotation.httpMethod) {
-        HttpMethod.POST, HttpMethod.PUT, HttpMethod.PATCH -> {}
+    val allowsRequestBody =
+        firstHttpMethodAnnotation.httpMethod == HttpMethod.POST ||
+            firstHttpMethodAnnotation.httpMethod == HttpMethod.PUT ||
+            firstHttpMethodAnnotation.httpMethod == HttpMethod.PATCH ||
+            (firstHttpMethodAnnotation is CustomHttp && firstHttpMethodAnnotation.hasBody)
+
+    when {
+        allowsRequestBody -> {}
         else -> {
             if (functionAnnotationList.anyInstance<Multipart>()) {
                 logger.error(

@@ -52,9 +52,12 @@ fun KSFunctionDeclaration.parseHTTPMethodAnno(name: String): HttpMethodAnnotatio
 
         else -> {
             if (name == "HTTP") {
-                this.getAnnotationsByType(de.jensklingenberg.ktorfit.http.HTTP::class).firstOrNull()?.let {
-                    CustomHttp(it.path, HttpMethod.CUSTOM, it.method)
-                }
+                CustomHttp(
+                    path = annotation.getArgumentValueByName<String>("path") ?: "",
+                    httpMethod = HttpMethod.CUSTOM,
+                    customValue = annotation.getArgumentValueByName<String>("method") ?: "",
+                    hasBody = annotation.getArgumentValueByName<Boolean>("hasBody") ?: false,
+                )
             } else {
                 val path = annotation.getArgumentValueByName<Any?>("value")
                 val value =

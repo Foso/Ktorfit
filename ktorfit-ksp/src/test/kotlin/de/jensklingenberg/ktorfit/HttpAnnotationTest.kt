@@ -151,4 +151,44 @@ interface GithubService {
         assertEquals(ExitCode.COMPILATION_ERROR, result.exitCode)
         assertTrue(result.messages.contains(KtorfitError.ONLY_ONE_HTTP_METHOD_IS_ALLOWED))
     }
+
+    @Test
+    fun customHttpWithBodyAllowsFormUrlEncodedAndOmittedPath() {
+        val source =
+            SourceFile.kotlin(
+                "Source.kt",
+                """
+package com.example.api
+import de.jensklingenberg.ktorfit.http.HTTP
+import de.jensklingenberg.ktorfit.http.FormUrlEncoded
+import de.jensklingenberg.ktorfit.http.FieldMap
+import de.jensklingenberg.ktorfit.http.Url
+
+interface TestService {
+
+    @HTTP(method = "DELETE", hasBody = true)
+    @FormUrlEncoded
+    suspend fun deleteRequest(@Url url: String, @FieldMap body: Map<String, String>): String
+
+}
+""",
+            )
+
+        val compilation = getCompilation(listOf(source))
+        val result = compilation.compile()
+
+        assertTrue(
+            result.messages.toString(),
+            !result.messages.contains(KtorfitError.FORM_URL_ENCODED_CAN_ONLY_BE_SPECIFIED_ON_HTTP_METHODS_WITH_REQUEST_BODY),
+        )
+        val generatedFile =
+            File(
+                compilation.kspSourcesDir,
+                "/kotlin/com/example/api/_TestServiceImpl.kt",
+            )
+        assertTrue(generatedFile.exists())
+        val actualSource = generatedFile.readText()
+        assertTrue(actualSource.contains("""method = HttpMethod.parse("DELETE")"""))
+        assertTrue(actualSource.contains("""append("Content-Type", "application/x-www-form-urlencoded")"""))
+    }
 }
