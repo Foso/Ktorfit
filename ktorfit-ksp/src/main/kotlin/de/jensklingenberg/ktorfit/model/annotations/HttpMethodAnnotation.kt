@@ -9,4 +9,5 @@ class CustomHttp(
     override val path: String,
     override val httpMethod: HttpMethod,
     val customValue: String,
+    val hasBody: Boolean = false,
 ) : HttpMethodAnnotation(path, httpMethod)
