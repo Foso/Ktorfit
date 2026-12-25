@@ -13,7 +13,7 @@ extra:
   site:
     images: '../../images'
   ktorfit:
-    release: "2.7.5"
+    release: "2.7.6"
   ktor:
     release: "3.5.0"
   social:

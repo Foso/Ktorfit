@@ -7,15 +7,22 @@ and this project orients towards [Semantic Versioning](http://semver.org/spec/v2
 Note: This project needs KSP to work and every new Ktorfit with an update of the KSP version is technically a breaking change.
 But there is no intent to bump the Ktorfit major version for every KSP update.
 
-# [Unreleased]()
+# [2.7.6]()
 
+2.7.6 - 2026-12-25
+========================================
 * Supported KSP version: >=2.0.2
 * Supported Kotlin version: >=2.2.0
 * Ktor version: 3.5.0
 
+## Changed
+- Update Kotlin to 2.4.21
+
 ## Fixed
 - Fixed intermittent KSP failures when several KSP tasks run in parallel with KSP 2.3.16 or later #1114
 - The Gradle plugin now adds the `ktorfit-ksp` version that matches its own version. The 2.7.4 and 2.7.5 plugins added `ktorfit-ksp` 2.7.3.
+
+Thanks to @eygraber for contributing to this release!
 
 # [2.7.5]()
 
