@@ -1,6 +1,3 @@
-processors:
-  active: false
-
 console-reports:
   active: true
   exclude:
