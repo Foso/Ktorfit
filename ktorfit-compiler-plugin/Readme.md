@@ -21,4 +21,5 @@ val api = jvmKtorfit.create<ExampleApi>(_ExampleApiImpl(jvmKtorfit))
 | 2.3.2                   | 2.2.21 |
 | 2.3.4                   | 2.3.0  |
 | 2.3.5                   | 2.4.0  |
+| 2.3.6                   | 2.5.0  |
 

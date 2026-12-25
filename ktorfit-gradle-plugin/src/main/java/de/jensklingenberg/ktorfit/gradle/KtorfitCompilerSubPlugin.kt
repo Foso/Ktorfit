@@ -79,6 +79,7 @@ internal class KtorfitCompilerSubPlugin : KotlinCompilerPluginSupportPlugin {
 
     private fun defaultCompilerPluginVersion(projectKotlinVersion: KotlinVersion): String =
         when {
+            projectKotlinVersion.isAtLeast(2, 5) -> "2.3.6"
             projectKotlinVersion.isAtLeast(2, 4) -> "2.3.5"
             projectKotlinVersion.isAtLeast(2, 3) -> "2.3.4"
             else -> "2.3.2"

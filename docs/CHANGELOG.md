@@ -7,6 +7,20 @@ and this project orients towards [Semantic Versioning](http://semver.org/spec/v2
 Note: This project needs KSP to work and every new Ktorfit with an update of the KSP version is technically a breaking change.
 But there is no intent to bump the Ktorfit major version for every KSP update.
 
+# [Unreleased]()
+
+* Supported KSP version: >=2.0.2
+* Supported Kotlin version: >=2.2.0
+* Ktor version: 3.5.0
+
+## Changed
+- Update Kotlin to 2.5.0
+- Update KSP to 2.3.16
+- The Gradle plugin now uses compiler plugin 2.3.6 for Kotlin 2.5.0 and later. Compiler plugin 2.3.5 fails on Kotlin 2.5.0.
+
+## Removed
+- Removed the `watchosArm32` target. Kotlin 2.5.0 no longer compiles it.
+
 # [2.7.6]()
 
 2.7.6 - 2026-12-25

@@ -33,7 +33,6 @@ kotlin {
     iosX64()
     iosSimulatorArm64()
 
-    watchosArm32()
     watchosArm64()
     watchosSimulatorArm64()
     watchosDeviceArm64()
