@@ -32,20 +32,15 @@ class KtorfitProcessor(
 ) : SymbolProcessor {
     private var invoked = false
 
-    companion object {
-        lateinit var ktorfitResolver: Resolver
-    }
-
     override fun process(resolver: Resolver): List<KSAnnotated> {
         val loggingType = ktorfitOptions.errorsLoggingType
-        ktorfitResolver = resolver
         if (invoked) {
             return emptyList()
         }
         invoked = true
 
         val classDataList =
-            getAnnotatedFunctions(ktorfitResolver)
+            getAnnotatedFunctions(resolver)
                 .groupBy { it.closestClassDeclaration() }
                 .map { (classDec) ->
                     classDec?.toClassData(KtorfitLogger(env.logger, loggingType))

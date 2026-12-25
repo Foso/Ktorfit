@@ -11,6 +11,27 @@ dependencies {
     implementation(libs.kotlin.gradle.plugin)
 }
 
+val generateKtorfitVersion by tasks.registering {
+    val ktorfitVersion = libs.versions.ktorfit.get()
+    val outputDir = layout.buildDirectory.dir("generated/ktorfitVersion/kotlin")
+    inputs.property("ktorfitVersion", ktorfitVersion)
+    outputs.dir(outputDir)
+    doLast {
+        outputDir.get().file("KtorfitVersion.kt").asFile.writeText(
+            """
+            package de.jensklingenberg.ktorfit.gradle
+
+            internal const val KTORFIT_VERSION = "$ktorfitVersion"
+
+            """.trimIndent()
+        )
+    }
+}
+
+kotlin.sourceSets.main {
+    kotlin.srcDir(generateKtorfitVersion)
+}
+
 gradlePlugin {
     website.set("https://github.com/Foso/Ktorfit")
     vcsUrl.set("https://github.com/Foso/Ktorfit")

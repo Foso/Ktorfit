@@ -15,17 +15,10 @@ public final class de/jensklingenberg/ktorfit/KtorfitOptions {
 }
 
 public final class de/jensklingenberg/ktorfit/KtorfitProcessor : com/google/devtools/ksp/processing/SymbolProcessor {
-	public static final field Companion Lde/jensklingenberg/ktorfit/KtorfitProcessor$Companion;
-	public static field ktorfitResolver Lcom/google/devtools/ksp/processing/Resolver;
 	public fun <init> (Lcom/google/devtools/ksp/processing/SymbolProcessorEnvironment;Lde/jensklingenberg/ktorfit/KtorfitOptions;)V
 	public fun finish ()V
 	public fun onError ()V
 	public fun process (Lcom/google/devtools/ksp/processing/Resolver;)Ljava/util/List;
-}
-
-public final class de/jensklingenberg/ktorfit/KtorfitProcessor$Companion {
-	public final fun getKtorfitResolver ()Lcom/google/devtools/ksp/processing/Resolver;
-	public final fun setKtorfitResolver (Lcom/google/devtools/ksp/processing/Resolver;)V
 }
 
 public final class de/jensklingenberg/ktorfit/KtorfitProcessorProvider : com/google/devtools/ksp/processing/SymbolProcessorProvider {
