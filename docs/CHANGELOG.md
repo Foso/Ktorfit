@@ -15,6 +15,7 @@ But there is no intent to bump the Ktorfit major version for every KSP update.
 
 ## Fixed
 - Fixed intermittent KSP failures when several KSP tasks run in parallel with KSP 2.3.16 or later #1114
+- The Gradle plugin now adds the `ktorfit-ksp` version that matches its own version. The 2.7.4 and 2.7.5 plugins added `ktorfit-ksp` 2.7.3.
 
 # [2.7.5]()
 
