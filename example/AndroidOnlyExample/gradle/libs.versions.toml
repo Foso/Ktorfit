@@ -2,7 +2,7 @@
 kotlin = "2.4.21"
 agp = "9.5.1"
 ksp = "2.3.9"
-ktorfit = "2.7.5"
+ktorfit = "2.7.6"
 ktor = "3.5.0"
 composeUi = "1.13.1"
 lifecycleRuntimeKtx = "2.10.0"
