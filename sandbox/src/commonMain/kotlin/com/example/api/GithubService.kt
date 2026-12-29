@@ -11,6 +11,7 @@ import de.jensklingenberg.ktorfit.http.Headers
 import de.jensklingenberg.ktorfit.http.POST
 import de.jensklingenberg.ktorfit.http.Path
 import kotlinx.coroutines.flow.Flow
+import kotlin.coroutines.cancellation.CancellationException
 
 @Target(AnnotationTarget.FUNCTION)
 @Retention(AnnotationRetention.RUNTIME)
@@ -26,12 +27,14 @@ interface GithubService {
         "Authorization: token ghp_abcdefgh",
         "Content-Type: application/json"
     )
+    @Throws(Exception::class)
     @POST("repos/foso/experimental/issues")
     suspend fun createIssue(
         @Body body: Map<*, String>,
         @Header("Acci") headi: String?
     ): String
 
+    @Throws(IllegalStateException::class, CancellationException::class)
     @POST("repos/foso/experimental/issues")
     suspend fun createIssue2(
         @Body body: Issuedata,

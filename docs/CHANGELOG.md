@@ -21,6 +21,9 @@ But there is no intent to bump the Ktorfit major version for every KSP update.
 ## Removed
 - Removed the `watchosArm32` target. Kotlin 2.5.0 no longer compiles it.
 
+## Fixed
+- `@Throws` is now copied to the generated implementation instead of being dropped, so Kotlin/Native bridges exceptions to Swift/Objective-C instead of crashing #1016
+
 # [2.7.6]()
 
 2.7.6 - 2026-12-25
