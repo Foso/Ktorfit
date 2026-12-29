@@ -8,26 +8,27 @@ import de.jensklingenberg.ktorfit.model.converterHelper
 
 fun FunSpec.Builder.addRequestConverterText(parameterDataList: List<ParameterData>) =
     apply {
-        if (parameterDataList.any { it.hasAnnotation<RequestType>() }) {
-            parameterDataList.map { parameter ->
-                val requestTypeClassName =
-                    parameter.annotations
-                        .filterIsInstance<RequestType>()
-                        .firstOrNull()
-                        ?.requestType
-                        ?.toClassName()
-                if (parameter.hasAnnotation<RequestType>()) {
-                    this.addStatement(
-                        "val %L: %T = %L.convertParameterType(%L,%L::class,%T::class)",
-                        parameter.name,
-                        requestTypeClassName!!,
-                        converterHelper.objectName,
-                        parameter.name,
-                        parameter.name,
-                        requestTypeClassName,
-                    )
-                }
-                parameter.name
+        for (parameter in parameterDataList) {
+            val requestType = parameter.findAnnotationOrNull<RequestType>()?.requestType?.toClassName() ?: continue
+            if (parameter.type.parameterType.isMarkedNullable) {
+                addStatement(
+                    "val %L: %T = %L?.let { %L.convertParameterType(it,it::class,%T::class) }",
+                    parameter.name,
+                    requestType.copy(nullable = true),
+                    parameter.name,
+                    converterHelper.objectName,
+                    requestType,
+                )
+            } else {
+                addStatement(
+                    "val %L: %T = %L.convertParameterType(%L,%L::class,%T::class)",
+                    parameter.name,
+                    requestType,
+                    converterHelper.objectName,
+                    parameter.name,
+                    parameter.name,
+                    requestType,
+                )
             }
         }
     }

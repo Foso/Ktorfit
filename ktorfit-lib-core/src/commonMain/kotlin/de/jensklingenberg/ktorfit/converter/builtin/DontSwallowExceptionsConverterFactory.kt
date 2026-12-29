@@ -17,7 +17,11 @@ public class DontSwallowExceptionsConverterFactory : Converter.Factory {
                 }
 
                 is KtorfitResult.Success -> {
-                    result.response.call.body(typeData.typeInfo)
+                    if (typeData.isNullable) {
+                        result.response.call.bodyNullable(typeData.typeInfo)
+                    } else {
+                        result.response.call.body(typeData.typeInfo)
+                    }
                 }
             }
     }

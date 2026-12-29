@@ -13,6 +13,10 @@ But there is no intent to bump the Ktorfit major version for every KSP update.
 * Supported Kotlin version: >=2.2.0
 * Ktor version: 3.5.0
 
+## Fixed
+- Return `null` for a successfully deserialized null body when a suspend function has a nullable return type (#1128).
+- Skip `@RequestType` conversion for null arguments and convert non-null values as before (#859).
+
 ## Changed
 - Update Kotlin to 2.5.0
 - Update KSP to 2.3.16
