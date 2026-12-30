@@ -19,14 +19,16 @@ import kotlin.test.assertNull
 
 class NullableResponseTest {
     @Test
-    fun defaultConverterAcceptsNullBody() = runTest {
-        assertNullBody()
-    }
+    fun defaultConverterAcceptsNullBody() =
+        runTest {
+            assertNullBody()
+        }
 
     @Test
-    fun dontSwallowExceptionsConverterAcceptsNullBody() = runTest {
-        assertNullBody(DontSwallowExceptionsConverterFactory())
-    }
+    fun dontSwallowExceptionsConverterAcceptsNullBody() =
+        runTest {
+            assertNullBody(DontSwallowExceptionsConverterFactory())
+        }
 
     @OptIn(InternalKtorfitApi::class)
     private suspend fun assertNullBody(vararg factories: Converter.Factory) {

@@ -20,23 +20,24 @@ interface NullableRequestTypeApi {
 
 class NullableRequestTypeTest {
     @Test
-    fun omitNullAndConvertPresentQueryParameter() = runTest {
-        val engine = MockEngine { respond("ok") }
-        HttpClient(engine).use { client ->
-            val ktorfit =
-                Ktorfit
-                    .Builder()
-                    .baseUrl("https://example.com/")
-                    .httpClient(client)
-                    .converterFactories(TestStringToIntRequestConverter())
-                    .build()
-            val api = _NullableRequestTypeApiProvider().create(ktorfit)
+    fun omitNullAndConvertPresentQueryParameter() =
+        runTest {
+            val engine = MockEngine { respond("ok") }
+            HttpClient(engine).use { client ->
+                val ktorfit =
+                    Ktorfit
+                        .Builder()
+                        .baseUrl("https://example.com/")
+                        .httpClient(client)
+                        .converterFactories(TestStringToIntRequestConverter())
+                        .build()
+                val api = _NullableRequestTypeApiProvider().create(ktorfit)
 
-            api.posts(null)
-            api.posts("007")
+                api.posts(null)
+                api.posts("007")
 
-            assertFalse("id" in engine.requestHistory[0].url.parameters)
-            assertEquals("7", engine.requestHistory[1].url.parameters["id"])
+                assertFalse("id" in engine.requestHistory[0].url.parameters)
+                assertEquals("7", engine.requestHistory[1].url.parameters["id"])
+            }
         }
-    }
 }
