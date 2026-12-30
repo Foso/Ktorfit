@@ -45,6 +45,8 @@ kotlin {
                 kotlin.srcDir("build/generated/ksp/jvm/jvmTest/")
 
                 implementation(libs.ktor.client.mock)
+                implementation(libs.ktor.client.content.negotiation)
+                implementation(libs.ktor.serialization.kotlinx.json)
                 implementation(libs.junit)
                 implementation(libs.mockito.kotlin)
                 implementation(libs.ktor.client.cio)
